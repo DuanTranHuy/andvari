@@ -8,7 +8,7 @@ version = "0.1.0"
 dependencies = [
  "clob-engine-core 0.2.1",
  "clob-engine-core 0.3.0",
- "clob-primitives 0.1.4 (git+https://github.com/DuanTranHuy/clob-core)",
+ "clob-primitives",
  "parity-scale-codec",
  "proptest",
  "thiserror",
@@ -137,7 +137,7 @@ version = "0.2.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "b045fa1a9a7d4a8379df96358bb5798bbb3f6d55546ae1809cb3a7a6cd0d39da"
 dependencies = [
- "clob-primitives 0.1.4 (registry+https://github.com/rust-lang/crates.io-index)",
+ "clob-primitives",
  "crc32fast",
  "parity-scale-codec",
  "sha3",
@@ -147,9 +147,10 @@ dependencies = [
 [[package]]
 name = "clob-engine-core"
 version = "0.3.0"
-source = "git+https://github.com/DuanTranHuy/clob-core#130f15e9d684b489036ad5d2274f6e6b3de84ee3"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "b72e49b37a2a0a6e6b83a664a85911f7fe30a02f56a18961912d60e4a82a4f7e"
 dependencies = [
- "clob-primitives 0.1.4 (git+https://github.com/DuanTranHuy/clob-core)",
+ "clob-primitives",
  "crc32fast",
  "parity-scale-codec",
  "sha3",
@@ -161,15 +162,6 @@ name = "clob-primitives"
 version = "0.1.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "ed2ea1fa8502efc18d6df003fbed4d073ae9eec2323be244a3460ff24a717120"
-dependencies = [
- "parity-scale-codec",
- "scale-info",
-]
-
-[[package]]
-name = "clob-primitives"
-version = "0.1.4"
-source = "git+https://github.com/DuanTranHuy/clob-core#130f15e9d684b489036ad5d2274f6e6b3de84ee3"
 dependencies = [
  "parity-scale-codec",
  "scale-info",

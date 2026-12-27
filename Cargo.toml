@@ -12,14 +12,10 @@ documentation = "https://docs.rs/andvari"
 keywords = ["exchange", "ledger", "orderbook", "trading", "deterministic"]
 categories = ["finance"]
 include = ["/src", "/tests", "/examples", "/docs", "/README.md", "/LICENSE", "/CHANGELOG.md"]
-# Not released yet: the name and the API may still change.
-publish = false
 
 [dependencies]
-# From the repository until the matcher's 0.3.0 is on crates.io. Both come from one place, so
-# that the matcher and the ledger share one set of primitive types.
-clob-engine-core = { version = "0.3", git = "https://github.com/DuanTranHuy/clob-core" }
-clob-primitives = { version = "0.1", git = "https://github.com/DuanTranHuy/clob-core", default-features = false, features = ["std"] }
+clob-engine-core = "0.3"
+clob-primitives = { version = "0.1", default-features = false, features = ["std"] }
 scale-codec = { package = "parity-scale-codec", version = "3.7.5", default-features = false, features = ["derive", "std"] }
 thiserror = "2.0"
 
