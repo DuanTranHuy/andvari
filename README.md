@@ -1,43 +1,55 @@
+<p align="center">
+  <img src="https://raw.githubusercontent.com/DuanTranHuy/andvari/main/docs/assets/logo.svg" alt="andvari" width="320">
+</p>
+
 # andvari
 
-The account ledger of a spot exchange. It keeps each account's free balances and follows the
-events of the chain that holds the money. Matching is the job of
-[`clob-engine-core`](https://github.com/DuanTranHuy/clob-core).
+[![Build Status](https://github.com/DuanTranHuy/andvari/actions/workflows/ci.yml/badge.svg)](https://github.com/DuanTranHuy/andvari/actions)
+[![crates.io](https://img.shields.io/crates/v/andvari.svg)](https://crates.io/crates/andvari)
+[![Documentation](https://docs.rs/andvari/badge.svg)](https://docs.rs/andvari)
 
-**Not released yet.** The name and the API may still change. For now it applies agent approvals
-and revocations, orders, stops, amends, cancels, what a matcher returns, and every chain input.
+This crate is the account ledger of a spot exchange. It keeps what each account is free to spend,
+and follows the events of the chain that holds the money.
 
-A withdrawal that the free balance does not cover makes the ledger ask the matchers to cancel
-orders, one matcher group at a time. The ledger looks at the request again only when the group it
-asked answers, and pays it if there is enough or no group is left to ask. After
-`LedgerConfig::withdraw_blocks` chain blocks it pays what is free, at most
-`LedgerConfig::withdraw_answers` requests per `ChainBlock` record. A deposit or a failed payout does
-not answer a waiting request early. In `Fused` the answer is always in the record of the request.
+It does not match orders. That is the job of
+[`clob-engine-core`](https://github.com/DuanTranHuy/clob-core), and `Fused` runs the two together.
 
-While the exchange is frozen nothing trades. `EmergencyWithdrawn` zeroes a free balance.
-`Unfrozen` starts a new epoch: every order, stop, and open withdrawal is dropped, and the balances
-come from the chain. Markets, last prices, nonces, and agent grants stay.
+The name is from Norse myth: Andvari is the dwarf who guards a hoard of gold.
 
-`Ledger` alone matches nothing. `Fused` joins it with the matcher in one process, on one journal.
-A trade that reaches the trigger of a waiting stop queues that stop. While `Fused::has_triggered`
-is true and the exchange is active, add `Input::RunTriggeredStop` records; each runs one stop.
+## [Change log](https://github.com/DuanTranHuy/andvari/blob/main/CHANGELOG.md)
 
-To settle on the chain, give every applied record and its outputs to `observe`, which feeds the
-`BatchBuilder` of `clob-engine-core`.
+## Features
+
+- **Balances:** an order takes its money out of the free balance, and what the matcher gives back
+  returns to it. Amounts are checked integers.
+- **Same result everywhere:** the same records give the same state hash on any machine. The ledger
+  reads no clock, does no I/O, and uses no randomness.
+- **Nonces:** a signed request works once, so nobody can send it again.
+- **Trading keys:** an account can let another key trade for it, and take that back.
+- **Withdrawals:** if the free balance is too small, the ledger asks the matcher to cancel orders
+  until the money is there.
+- **Freeze:** while the chain has the exchange frozen, nothing trades. Unfreezing drops every
+  order and takes the balances from the chain.
+- **Fused:** the ledger and the matcher in one process, on one journal.
+- **Snapshots:** save the state, load it after a restart, and apply the records that came later.
+- **Settlement:** `observe` feeds each applied record to the `BatchBuilder` of `clob-engine-core`.
+- No `unsafe` code and no async.
+
+It needs Rust 1.88 or later.
 
 ## Usage
 
-`examples/first_trade.rs` opens a market and makes a trade with both halves:
+Add it to your project, with the matcher and its types:
 
 ```sh
-cargo run --example first_trade
+cargo add andvari clob-engine-core clob-primitives
 ```
 
-The ledger alone:
+Then give the ledger records, one after another:
 
 ```rust
-use clob_engine_core::AccountId;
 use andvari::{Input, Ledger, LedgerError, Record};
+use clob_engine_core::AccountId;
 use clob_primitives::AssetKind;
 
 fn main() -> Result<(), LedgerError> {
@@ -53,6 +65,31 @@ fn main() -> Result<(), LedgerError> {
 }
 ```
 
+`Ledger` alone matches nothing. To see a market open and a trade happen with `Fused`, run the
+example:
+
+```sh
+git clone https://github.com/DuanTranHuy/andvari
+cd andvari
+cargo run --example first_trade
+```
+
+## Before you use it for real money
+
+- **Check every input first.** The ledger trusts what it is given. Verify signatures, and send a
+  deposit only once the money has really arrived.
+- **Put all inputs in one order.** `seq` goes up by one and `timestamp` never goes back.
+- **Save the record, then apply it, then answer the user.** After a crash the saved records bring
+  the state back.
+- **An error is fatal.** Stop applying records and alert. After a late error a `Fused` refuses
+  everything: go back to the last good snapshot.
+- **Use the time in milliseconds as the nonce.** Random numbers do not work.
+- **Keep the configuration the same.** A different one gives a different state from the same
+  records.
+
+The [documentation](https://docs.rs/andvari) covers running it in a service, nonces, restarts, and
+reading the chain again.
+
 ## License
 
-Licensed under the [Apache License, Version 2.0](LICENSE).
+Licensed under the [Apache License, Version 2.0](https://github.com/DuanTranHuy/andvari/blob/main/LICENSE).

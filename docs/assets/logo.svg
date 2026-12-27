@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 136" role="img" aria-label="andvari">
+<title>andvari</title>
+<circle cx="52" cy="84" r="34" fill="none" stroke="#E0762B" stroke-width="16"/>
+<path fill="none" stroke="#1F8A8A" stroke-width="16" d="M86 42V126M118 126V42M118 84A34 34 0 0 1 186 84V126M218 84a34 34 0 1 1 68 0a34 34 0 1 1 -68 0zM286 10V126M402 84a34 34 0 1 1 68 0a34 34 0 1 1 -68 0zM470 42V126M502 126V42M502 84A34 34 0 0 1 536 50M558 42V126"/>
+<path fill="#1F8A8A" d="M306 42H323L344 101.8L365 42H382L352.5 126H335.5z"/>
+<circle cx="558" cy="20" r="10" fill="#1F8A8A"/>
+</svg>

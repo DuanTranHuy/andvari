@@ -51,6 +51,12 @@
 //! Otherwise go back to its block and skip the first `seen` inputs, with no new
 //! [`Input::ChainBlock`].
 
+#![doc(
+	html_logo_url = "https://raw.githubusercontent.com/DuanTranHuy/andvari/main/docs/assets/icon.svg"
+)]
+#![doc(
+	html_favicon_url = "https://raw.githubusercontent.com/DuanTranHuy/andvari/main/docs/assets/icon.svg"
+)]
 #![forbid(unsafe_code)]
 #![warn(missing_docs)]
 
