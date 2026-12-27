@@ -14,8 +14,6 @@ and follows the events of the chain that holds the money.
 It does not match orders. That is the job of
 [`clob-engine-core`](https://github.com/DuanTranHuy/clob-core), and `Fused` runs the two together.
 
-The name is from Norse myth: Andvari is the dwarf who guards a hoard of gold.
-
 ## [Change log](https://github.com/DuanTranHuy/andvari/blob/main/CHANGELOG.md)
 
 ## Features
