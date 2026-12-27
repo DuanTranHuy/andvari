@@ -8,6 +8,10 @@ edition = "2021"
 rust-version = "1.88"
 repository = "https://github.com/DuanTranHuy/andvari"
 readme = "README.md"
+documentation = "https://docs.rs/andvari"
+keywords = ["exchange", "ledger", "orderbook", "trading", "deterministic"]
+categories = ["finance"]
+include = ["/src", "/tests", "/examples", "/docs", "/README.md", "/LICENSE", "/CHANGELOG.md"]
 # Not released yet: the name and the API may still change.
 publish = false
 
